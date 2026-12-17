@@ -78,13 +78,13 @@ nvim_lsp.texlab.setup {
 		texlab = {
 			build = {
 				args = {"-pdf"},
-				onSave = true,
-				forwardSearchAfter = true
+				onSave = false,
+				forwardSearchAfter = false
 			},
 			forwardSearch = {
                 executable = "zathura",
                 args = {"--synctex-forward", "%l:1:%f", "%p"},
-                onSave = true;
+                onSave = false;
 			}
 		}
 	}

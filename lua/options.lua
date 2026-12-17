@@ -1,6 +1,26 @@
 vim.opt.termguicolors = true
 vim.opt.number = true
 vim.opt.relativenumber = true
+
+-- Absolute line numbers in insert mode, relative everywhere else
+local numbertoggle = vim.api.nvim_create_augroup("NumberToggle", { clear = true })
+vim.api.nvim_create_autocmd("InsertEnter", {
+  group = numbertoggle,
+  callback = function()
+    if vim.wo.number then
+      vim.wo.relativenumber = false
+    end
+  end,
+})
+vim.api.nvim_create_autocmd("InsertLeave", {
+  group = numbertoggle,
+  callback = function()
+    if vim.wo.number then
+      vim.wo.relativenumber = true
+    end
+  end,
+})
+
 vim.opt.cursorline = true
 vim.opt.scrolloff = 10
 

@@ -1,6 +1,10 @@
 vim.keymap.set('n', 'gl', '<cmd>lua vim.diagnostic.open_float()<cr>')
-vim.keymap.set('n', '[d', '<cmd>lua vim.diagnostic.goto_prev()<cr>')
-vim.keymap.set('n', ']d', '<cmd>lua vim.diagnostic.goto_next()<cr>')
+vim.keymap.set('n', ']d', function()
+  vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = 'Go to next diagnostic' })
+vim.keymap.set('n', '[d', function()
+  vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = 'Go to previous diagnostic' })
 
 vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'LSP actions',
@@ -50,11 +54,13 @@ cmp.setup({
       luasnip.lsp_expand(args.body)
     end,
   },
+  -- Completion menu: <C-n>/<C-p> to move (or open), <C-y> to accept the top
+  -- item, <CR> to accept a selected item, <C-e> to close (from preset.insert).
+  -- <Tab>/<S-Tab> belong to LuaSnip only: snippet triggers like `m` fire
+  -- inside words, so Tab can't also mean "next completion".
   mapping = cmp.mapping.preset.insert({
     ["<Tab>"] = cmp.mapping(function(fallback)
-      if cmp.visible() then
-        cmp.select_next_item()
-      elseif luasnip.expand_or_jumpable() then
+      if luasnip.expand_or_locally_jumpable() then
         luasnip.expand_or_jump()
       else
         fallback()
@@ -62,7 +68,7 @@ cmp.setup({
     end, {"i", "s"}),
 
     ["<S-Tab>"] = cmp.mapping(function(fallback)
-      if luasnip.jumpable(-1) then
+      if luasnip.locally_jumpable(-1) then
         luasnip.jump(-1)
       else
         fallback()
@@ -70,7 +76,8 @@ cmp.setup({
     end, {"i", "s"}),
 
     ['<C-e>'] = cmp.mapping.abort(),
-    ["<CR>"] = cmp.mapping.confirm({ select = true }),
+    -- Only accept an item you've moved to; a bare Enter is just a newline.
+    ["<CR>"] = cmp.mapping.confirm({ select = false }),
   }),
 })
 
@@ -98,13 +105,13 @@ vim.lsp.config('texlab', {
 		texlab = {
 			build = {
 				args = {"-pdf"},
-				onSave = true,
-				forwardSearchAfter = true
+				onSave = false,
+				forwardSearchAfter = false
 			},
 			forwardSearch = {
                 executable = "zathura",
                 args = {"--synctex-forward", "%l:1:%f", "%p"},
-                onSave = true;
+                onSave = false;
 			}
 		}
 	}

@@ -14,20 +14,20 @@ map("n", "<leader>gtg", "<cmd>lua require('telescope.builtin').live_grep{ cwd = 
 map("n", "z1", "[d1z=", opts)
 
 -- Copilot
-local copilot_enabled = true
-vim.api.nvim_create_user_command("CopilotToggle", function()
-    if copilot_enabled then
-        vim.cmd("Copilot disable")
-        print("Copilot disabled")
-    else
-        vim.cmd("Copilot enable")
-        print("Copilot enabled")
-    end
-    copilot_enabled = not copilot_enabled
-end, {})
+-- local copilot_enabled = true
+-- vim.api.nvim_create_user_command("CopilotToggle", function()
+--     if copilot_enabled then
+--         vim.cmd("Copilot disable")
+--         print("Copilot disabled")
+--     else
+--         vim.cmd("Copilot enable")
+--         print("Copilot enabled")
+--     end
+--     copilot_enabled = not copilot_enabled
+-- end, {})
 
-map("n", "<leader>cc", "<cmd>CopilotToggle<CR>", opts)
-map("i", "<C-j>", "copilot#Accept()", { silent = true, expr = true, noremap = true, replace_keycodes = false })
+-- map("n", "<leader>cc", "<cmd>CopilotToggle<CR>", opts)
+-- map("i", "<C-j>", "copilot#Accept()", { silent = true, expr = true, noremap = true, replace_keycodes = false })
 
 -- Initialize kernel
 vim.keymap.set("n", "<leader>mi", ":MoltenInit<CR>")

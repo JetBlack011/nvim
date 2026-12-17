@@ -9,7 +9,7 @@ setlocal noexpandtab
 setlocal wrap
 setlocal linebreak
 
-Copilot disable
+silent! Copilot disable
 
 augroup vimtex_config
   au!
